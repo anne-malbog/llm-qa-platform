@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Data / outputs
+data/manual_reviews/*.json
+!data/manual_reviews/.gitkeep
+*.log
+outputs/
+results/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Env
+.env

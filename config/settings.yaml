@@ -1,0 +1,39 @@
+# General application settings.
+# No API keys required anywhere in this file — local runtime only.
+
+ollama:
+  host: "http://localhost:11434"
+  # Model used as the "candidate" under test by default.
+  default_candidate_model: "llama3.2"
+  # Model used as the LLM-as-judge evaluator by default.
+  # May be the same as the candidate model; if so, the UI/experiment
+  # metadata must clearly flag that (see project scope §9).
+  default_evaluator_model: "llama3.2"
+  request_timeout_seconds: 120
+
+generation_defaults:
+  temperature: 0.2
+  top_p: 0.9
+  max_tokens: 512
+
+consistency_testing:
+  repetitions: 5
+  temperature: 0.7
+
+mlflow:
+  # SQLite, not the legacy "file:./mlruns" filesystem backend — MLflow's
+  # filesystem store is in maintenance mode as of MLflow 2.x/3.x and
+  # newer releases refuse to open one without an explicit opt-out env
+  # var. sqlite:///mlflow.db is still a single local file, no server or
+  # account required, and is MLflow's recommended local backend.
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "llm-qa-platform"
+
+logging:
+  level: "INFO"
+  file: "logs/app.log"
+
+test_suites_dir: "data/test_cases"
+manual_reviews_dir: "data/manual_reviews"
+test_strategy_path: "config/test_strategy.yaml"
+results_dir: "data/results"

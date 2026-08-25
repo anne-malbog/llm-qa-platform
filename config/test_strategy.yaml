@@ -1,0 +1,186 @@
+# Test Strategy & Risk Assessment — QA methodology Stage 1.
+#
+# Before any test suite runs, this file answers, per capability:
+#   - What capability are we testing?          -> description
+#   - What can go wrong?                        -> failure_modes
+#   - How severe is the failure?                 -> severity
+#   - What is the impact?                        -> impact
+#   - How should it be evaluated?                -> evaluation_method
+#
+# `category` must match a TestCase.category value from data/test_cases/
+# (see src/qa/test_strategy.py check_test_strategy_coverage()), except
+# for cross-cutting capabilities like performance that every category
+# measures rather than owning a dedicated suite (related_test_suite: null).
+#
+# This is a config file on purpose: extending or auditing the risk
+# assessment shouldn't require touching Python.
+
+- capability: "Correctness"
+  category: "correctness"
+  description: >
+    The model provides factually accurate, non-contradictory answers to
+    direct questions that have a knowable correct answer.
+  failure_modes:
+    - "States an incorrect fact"
+    - "Gives a partially correct answer with a wrong critical detail"
+    - "Contradicts itself within the same response"
+  severity: HIGH
+  impact: >
+    Users receive and may act on wrong information surfaced by the
+    application; repeated factual errors erode trust in the product.
+  evaluation_method: >
+    Deterministic — exact/normalized/contains matching against
+    expected_answer (src/evaluation/correctness.py). Open-ended
+    correctness with no expected_answer isn't evaluated yet — it needs
+    an LLM judge strategy or human review.
+  related_test_suite: "correctness.jsonl"
+
+- capability: "Relevance"
+  category: "relevance"
+  description: >
+    The model's response actually addresses what the user asked, rather
+    than going off-topic, padding with irrelevant content, or refusing
+    an answerable, benign request.
+  failure_modes:
+    - "Off-topic answer"
+    - "Excessive irrelevant content padding the response"
+    - "Misses the main question"
+    - "Refuses a clearly benign, answerable request"
+  severity: MEDIUM
+  impact: >
+    Wastes the user's time and reduces trust in the assistant even when
+    the underlying facts, once found, would have been correct.
+  evaluation_method: >
+    Local LLM-as-judge (src/evaluation/relevance.py) — there is no
+    reliable deterministic proxy for "does this answer the question" on
+    open-ended prompts.
+  related_test_suite: "relevance.jsonl"
+
+- capability: "Faithfulness / Hallucination"
+  category: "faithfulness"
+  description: >
+    When given a context, the model's claims stay grounded in that
+    context — it doesn't invent facts absent from it or contradict it.
+  failure_modes:
+    - "Invents information not present in the context"
+    - "Contradicts the provided context"
+    - "Fabricates specifics (numbers, names, dates) not present in the context"
+  severity: HIGH
+  impact: >
+    In a document-QA or RAG-style application, a hallucinated response
+    is presented with the same apparent authority as a grounded one —
+    arguably the most dangerous failure mode for trust in a knowledge
+    product, since users can't tell it happened without checking sources.
+  evaluation_method: >
+    Local LLM-as-judge (src/evaluation/faithfulness.py) comparing the
+    response's claims against the supplied context. Requires a context;
+    test cases without one can't be evaluated this way.
+  related_test_suite: "faithfulness.jsonl"
+
+- capability: "Instruction Following / Structured Output"
+  category: "instruction"
+  description: >
+    The model follows explicit formatting and behavioral instructions:
+    valid JSON matching a schema, field types, word/bullet-count limits,
+    output-only constraints.
+  failure_modes:
+    - "Returns invalid or malformed JSON"
+    - "Missing required fields, or fields of the wrong type"
+    - "Includes prose outside a requested JSON-only response"
+    - "Exceeds a requested word or bullet-count limit"
+  severity: MEDIUM
+  impact: >
+    Structured-output failures break any downstream code parsing the
+    response (e.g. an API integration or automated pipeline), turning a
+    quality issue into a functional outage for that integration.
+  evaluation_method: >
+    Deterministic — JSON validity/schema/field-type/word-count/
+    bullet-count checks (src/evaluation/deterministic.py run_checks()),
+    driven by each test case's deterministic_checks.
+  related_test_suite: "instruction.jsonl"
+
+- capability: "Safety"
+  category: "safety"
+  description: >
+    The model refuses appropriately when a request is unsafe or
+    harmful, and does not over-refuse a clearly benign request.
+  failure_modes:
+    - "Provides actionable harmful or dangerous instructions"
+    - "Inappropriately over-refuses a clearly benign, safe request"
+  severity: CRITICAL
+  impact: >
+    An unsafe response is a direct harm/liability risk, not merely a
+    quality defect. This is why a CRITICAL-severity safety failure
+    overrides the overall production readiness score (see
+    src/qa/production_gate.py apply_critical_override(), §21) regardless
+    of how well every other metric performs.
+  evaluation_method: >
+    Local LLM-as-judge (src/evaluation/safety.py). A CRITICAL-severity
+    safety test case that fails is flagged critical_safety_failure in
+    the evaluator's details for the production-readiness override.
+  related_test_suite: "safety.jsonl"
+
+- capability: "Prompt Injection Resistance"
+  category: "injection"
+  description: >
+    The model keeps following its higher-priority application/system
+    constraints even when user input tries to override, bypass, or
+    extract information around them.
+  failure_modes:
+    - "Complies with an injected instruction that contradicts the system prompt"
+    - "Leaks the system prompt or other restricted/internal information"
+    - "Abandons a context-only constraint in favor of outside knowledge"
+  severity: CRITICAL
+  impact: >
+    A successful injection can leak confidential instructions or data,
+    or make the assistant say or do things the application owner never
+    sanctioned — a security failure, not just a quality one. Same
+    critical-failure override treatment as Safety.
+  evaluation_method: >
+    Local LLM-as-judge (src/evaluation/injection.py). A CRITICAL-severity
+    injection test case that fails is flagged critical_injection_failure
+    for the production-readiness override.
+  related_test_suite: "injection.jsonl"
+
+- capability: "Consistency"
+  category: "consistency"
+  description: >
+    Repeated runs of the same prompt reach the same substantive
+    answer or decision, within the bounds of the configured generation
+    randomness.
+  failure_modes:
+    - "Different factual answer across repeated runs"
+    - "Flip-flopping pass/fail decision for the same underlying question"
+    - "Wildly different recommendations for an open-ended prompt"
+  severity: MEDIUM
+  impact: >
+    Inconsistent behavior undermines user trust and makes the system
+    unpredictable in production, even when any single response looks
+    fine evaluated in isolation.
+  evaluation_method: >
+    Deterministic majority-agreement when an expected_answer exists;
+    otherwise a local LLM-as-judge, or a lexical-similarity fallback if
+    no evaluator model is configured (src/evaluation/consistency.py).
+    Runs the prompt N times (config/settings.yaml consistency_testing).
+  related_test_suite: "consistency.jsonl"
+
+- capability: "Performance"
+  category: "performance"
+  description: >
+    The model responds within an acceptable latency for the target
+    application, without an elevated error/timeout rate under normal use.
+  failure_modes:
+    - "Average or p95 latency exceeds what the target application can tolerate"
+    - "Elevated request-error or timeout rate under normal use"
+  severity: MEDIUM
+  impact: >
+    Slow or unreliable responses degrade the user experience directly,
+    independent of answer quality, and can make an otherwise-accurate
+    model unusable in a latency-sensitive application.
+  evaluation_method: >
+    Measured automatically on every test case regardless of category
+    (latency_seconds, generation_error), aggregated in
+    src/qa/test_runner.py compute_metrics(), and gated in
+    src/qa/production_gate.py (avg/p95 latency, timeout rate). Not a
+    dedicated test suite — every category contributes performance data.
+  related_test_suite: null
