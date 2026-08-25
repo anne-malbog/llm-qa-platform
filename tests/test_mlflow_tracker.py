@@ -1,12 +1,4 @@
 """Tests for src/tracking/mlflow_tracker.py (Stage 11).
-
-All tests use a tmp_path-scoped SQLite tracking store — no server, no
-network, matching both the platform's no-API-keys/local-only principle
-and config/settings.yaml's default (sqlite:///mlflow.db; the legacy
-"file:./mlruns" backend is in maintenance mode as of MLflow 2.x/3.x and
-newer releases refuse to open one without an explicit opt-out). Each test
-that needs a tracker gets its own tmp_path-scoped tracking_uri, so runs
-from one test never leak into another.
 """
 
 import math
@@ -73,7 +65,7 @@ def test_start_log_end_run_roundtrip(tracker):
     assert run["params"]["candidate_model"] == "llama3.2"
     assert run["params"]["generation.temperature"] == "0.2"
     assert math.isclose(run["metrics"]["pass_rate"], 0.75)
-    # "decision" is a string, not a metric — should never show up here.
+    # "decision" is a string, not a metric. This should never show up here.
     assert "decision" not in run["metrics"]
 
 

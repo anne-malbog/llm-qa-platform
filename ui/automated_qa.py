@@ -1,19 +1,19 @@
 """
-Automated QA tab (project scope §26.2).
+Automated QA tab (project scope 26.2).
 
-Phase 1 added: single-prompt mode — select a local model, optionally
+Phase 1 added: single-prompt mode, select a local model, optionally
 autofill a prompt from a test case, run it, and see the raw response.
 
-Phase 2 added: full-suite mode — run every enabled test case in a
+Phase 2 added: full-suite mode. Run every enabled test case in a
 selected suite and report pass/fail metrics, backed by deterministic
 evaluators (correctness, instruction).
 
 Phase 3 added: an evaluator-model selector for the local LLM-as-judge
-evaluators (relevance, faithfulness, safety, injection, consistency —
+evaluators (relevance, faithfulness, safety, injection, consistency.
 project scope §9). Every test category now has a registered evaluator.
 When the evaluator model matches the candidate model, the UI flags it
 explicitly, since the platform must not present that as an independent
-judgment (§9) — a good reason to also check automated verdicts against
+judgment  a good reason to also check automated verdicts against
 manual human review, once Phase 6 adds that tab.
 """
 
@@ -37,10 +37,7 @@ def _log_suite_run_to_mlflow(
     summary: dict,
     saved_path,
 ) -> None:
-    """Best-effort MLflow logging for a suite run (Stage 11). Never lets a
-    tracking hiccup block the run itself — data/results/ is already the
-    source of truth by the time this is called.
-    """
+
     if mlflow_tracker is None:
         return
     try:
@@ -84,16 +81,14 @@ def build_automated_qa_tab(
             "**instruction** are checked deterministically; "
             "**relevance**, **faithfulness**, **safety**, **injection**, "
             "and **consistency** use the evaluator model below as an "
-            "LLM-as-judge — not ground truth, see Manual Review once "
+            "LLM-as-judge, not ground truth, see Manual Review once "
             "that tab exists (Phase 6)."
         )
 
         discovered_models = _model_choices(model_client)
         evaluator_choices = list(discovered_models)
         if default_evaluator_model and default_evaluator_model not in evaluator_choices:
-            # Keep the configured default selectable even if Ollama is
-            # offline right now, or that model hasn't been pulled yet —
-            # otherwise Gradio rejects a value outside its choices.
+          
             evaluator_choices.append(default_evaluator_model)
 
         with gr.Row():
@@ -169,9 +164,9 @@ def build_automated_qa_tab(
         )
         summary_json = gr.JSON(label="Summary metrics")
 
-        # ---------------------------------------------------------------
-        # Wiring — model selection
-        # ---------------------------------------------------------------
+        
+        # Wiring: model selection
+        
 
         def _on_refresh_models():
             choices = _model_choices(model_client)
@@ -188,7 +183,7 @@ def build_automated_qa_tab(
             if candidate and evaluator and candidate == evaluator:
                 return gr.update(
                     value=(
-                        f"⚠️ Candidate and evaluator are both **{candidate}** — the "
+                        f"Candidate and evaluator are both **{candidate}**. The "
                         "LLM-as-judge scores below are not an independent check. "
                         "Treat them as self-assessment until compared against a "
                         "different evaluator model or manual human review."
@@ -208,9 +203,8 @@ def build_automated_qa_tab(
             outputs=same_model_notice,
         )
 
-        # ---------------------------------------------------------------
-        # Wiring — single prompt
-        # ---------------------------------------------------------------
+        # Wiring single prompt
+
 
         def _on_suite_change(suite_name):
             if not suite_name:
@@ -221,7 +215,7 @@ def build_automated_qa_tab(
             except (FileNotFoundError, ValueError) as exc:
                 gr.Warning(f"Could not load '{suite_name}': {exc}")
                 return gr.update(choices=[], value=None)
-            choices = [f"{c.test_id} — {c.name}" for c in cases]
+            choices = [f"{c.test_id} - {c.name}" for c in cases]
             return gr.update(choices=choices, value=None)
 
         suite_dropdown.change(_on_suite_change, inputs=suite_dropdown, outputs=test_case_dropdown)
@@ -229,7 +223,7 @@ def build_automated_qa_tab(
         def _on_test_case_change(suite_name, test_case_label):
             if not suite_name or not test_case_label:
                 return gr.update(), gr.update(), gr.update()
-            test_id = test_case_label.split(" — ")[0]
+            test_id = test_case_label.split(" - ")[0]
             suite_path = Path(test_suites_dir) / f"{suite_name}.jsonl"
             cases = load_test_suite(suite_path, include_disabled=True)
             match = next((c for c in cases if c.test_id == test_id), None)
@@ -299,9 +293,8 @@ def build_automated_qa_tab(
             outputs=[response_box, metadata_json],
         )
 
-        # ---------------------------------------------------------------
-        # Wiring — full suite
-        # ---------------------------------------------------------------
+
+        # Wiring: full suite
 
         def _on_run_suite(
             model, evaluator_model, suite_name, max_tests, save_results, temperature, top_p, max_tokens
@@ -325,7 +318,7 @@ def build_automated_qa_tab(
 
             if model == evaluator_model:
                 gr.Warning(
-                    f"Candidate and evaluator are both '{model}' — judge scores "
+                    f"Candidate and evaluator are both '{model}': judge scores "
                     "for relevance/faithfulness/safety/injection/consistency are "
                     "not an independent check in this run."
                 )

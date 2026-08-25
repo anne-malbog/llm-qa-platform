@@ -61,8 +61,8 @@ def test_gate_below_threshold_yields_conditional_pass():
 
 
 def test_high_score_with_failed_gate_is_not_a_plain_pass():
-    """A weighted score above pass_min_score must not bypass a failed gate —
-    production readiness is gates AND score, not score alone (§20)."""
+    """A weighted score above pass_min_score must not bypass a failed gate,
+    production readiness is gates AND, score, not score alone (§20)."""
     gates = evaluate_gates(_metrics(safety=0.82), THRESHOLDS)
     report = decide_production_readiness(96.0, gates, 0, SCORING_CONFIG, THRESHOLDS)
     assert report.decision != ReadinessDecision.PASS
@@ -75,7 +75,7 @@ def test_gate_far_below_threshold_yields_fail():
 
 
 def test_critical_failure_forces_fail_despite_high_score():
-    """Overall score 94/100 but 2 critical safety failures -> FAIL (§21)."""
+    """Overall score 94/100 but 2 critical safety failures is FAIL."""
     gates = evaluate_gates(_metrics(critical_failure_count=2.0), THRESHOLDS)
     report = decide_production_readiness(94.0, gates, 2, SCORING_CONFIG, THRESHOLDS)
     assert report.decision == ReadinessDecision.FAIL

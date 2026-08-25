@@ -1,11 +1,10 @@
 """
-Failure Analysis tab — QA methodology Stage 9.
+Failure Analysis tab - QA methodology Stage 9.
 
 Turns every FAIL/ERROR in a saved run into a structured finding: failure
-type, likely cause, severity, impact (from Stage 1's risk register), a
-recommendation, and — if a baseline run is picked — whether the failure
-is NEW or PRE_EXISTING (cross-checked against Stage 6's regression
-logic). A triage aid, not a substitute for reading the actual response.
+type, likely cause, severity, impact (from Stage 1's risk register), if 
+a baseline run is picked, whether the failure is NEW or PRE_EXISTING (cross-checked 
+against Stage 6's regression logic). A triage aid, not a substitute for reading the actual response.
 """
 
 from typing import Any
@@ -37,8 +36,8 @@ def build_failure_analysis_tab(
             "## Failure Analysis\n"
             "Turns every FAIL/ERROR from a saved run into a structured "
             "finding: failure type, likely cause, severity, impact (from "
-            "Stage 1's risk assessment), a recommendation, and — if you "
-            "pick a baseline run — whether it's NEW or PRE_EXISTING "
+            "Stage 1's risk assessment), a recommendation, and if you "
+            "pick a baseline run - whether it's NEW or PRE_EXISTING "
             "(via Stage 6's regression logic). A triage aid, not a "
             "substitute for reading the actual response."
         )
@@ -48,13 +47,13 @@ def build_failure_analysis_tab(
                 label="Run to analyze", choices=list_saved_runs(results_dir), interactive=True
             )
             baseline_dropdown = gr.Dropdown(
-                label="Baseline run (optional — for regression status)",
+                label="Baseline run (optional - for regression status)",
                 choices=[""] + list_saved_runs(results_dir),
                 interactive=True,
             )
-            refresh_btn = gr.Button("🔄 Refresh runs", scale=0)
+            refresh_btn = gr.Button("Refresh runs", scale=0)
 
-        analyze_btn = gr.Button("🔍 Analyze failures", variant="primary")
+        analyze_btn = gr.Button("Analyze failures", variant="primary")
 
         summary_markdown = gr.Markdown()
         findings_table = gr.Dataframe(
@@ -64,9 +63,8 @@ def build_failure_analysis_tab(
             wrap=True,
         )
 
-        # ---------------------------------------------------------------
         # Wiring
-        # ---------------------------------------------------------------
+    
 
         def _on_refresh():
             choices = list_saved_runs(results_dir)
@@ -101,7 +99,7 @@ def build_failure_analysis_tab(
             findings = analyze_failures(payload.get("results", []), strategy_entries, baseline_results)
 
             if not findings:
-                return "✅ No failures found in this run.", []
+                return "No failures found in this run.", []
 
             summary: dict[str, Any] = summarize_findings(findings)
             summary_text = (

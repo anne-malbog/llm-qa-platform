@@ -24,7 +24,7 @@ def test_category_score_is_weighted_not_averaged():
     }
     score = compute_category_score(metric_values, composition)
 
-    assert score == pytest.approx(85.0)  # 0.7*1 + 0.1*0 + 0.1*0.5 + 0.1*1 = 0.85 -> 85
+    assert score == pytest.approx(85.0) 
     plain_average = 100 * sum(metric_values.values()) / len(metric_values)
     assert score != pytest.approx(plain_average)  # confirm it's not a plain average
 

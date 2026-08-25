@@ -1,5 +1,5 @@
 """
-Tests for regression detection (project scope §28, §19) — QA methodology
+Tests for regression detection (project scope §28, §19): QA methodology
 Stage 6.
 """
 
@@ -56,11 +56,10 @@ def test_quality_improvement_is_not_a_regression():
 
 def test_latency_regression_uses_relative_increase():
     """A 0.3s absolute jump from a small baseline would trip the 0.10
-    high_delta ladder if compared as a raw percentage-point delta — but
-    latency must be judged by RELATIVE increase instead."""
+    high_delta ladder."""
     baseline = {"avg_latency_seconds": 1.0}
 
-    # +30% relative increase -> above the 25% warning threshold.
+    # +30% relative increase to above the 25% warning threshold.
     new_warning = {"avg_latency_seconds": 1.3}
     report_warning = detect_regressions(baseline, new_warning, THRESHOLDS)
     latency_delta = next(d for d in report_warning.regressions if d.metric == "avg_latency_seconds")
@@ -68,7 +67,7 @@ def test_latency_regression_uses_relative_increase():
     assert latency_delta.change == pytest.approx(0.30)
     assert latency_delta.severity == RegressionSeverity.WARNING
 
-    # +80% relative increase -> above the 50% critical threshold.
+    # +80% relative increase to above the 50% critical threshold.
     new_critical = {"avg_latency_seconds": 1.8}
     report_critical = detect_regressions(baseline, new_critical, THRESHOLDS)
     latency_delta_critical = next(
@@ -76,7 +75,7 @@ def test_latency_regression_uses_relative_increase():
     )
     assert latency_delta_critical.severity == RegressionSeverity.CRITICAL
 
-    # +10% relative increase -> below the 25% warning threshold, not flagged.
+    # +10% relative increase to below the 25% warning threshold, not flagged.
     new_ok = {"avg_latency_seconds": 1.1}
     report_ok = detect_regressions(baseline, new_ok, THRESHOLDS)
     assert not any(d.metric == "avg_latency_seconds" for d in report_ok.regressions)
@@ -91,7 +90,7 @@ def test_latency_improvement_is_not_a_regression():
 
 def test_lower_is_better_metric_regresses_on_increase():
     baseline = {"failure_rate": 0.02}
-    new = {"failure_rate": 0.20}  # +18 points -> critical
+    new = {"failure_rate": 0.20}  # +18 points to critical
     report = detect_regressions(baseline, new, THRESHOLDS)
     delta = next(d for d in report.regressions if d.metric == "failure_rate")
     assert delta.severity == RegressionSeverity.CRITICAL

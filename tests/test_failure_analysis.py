@@ -38,7 +38,7 @@ def _strategy_entry(**overrides) -> RiskAssessmentEntry:
     return RiskAssessmentEntry(**base)
 
 
-# --- analyze_failures: basic filtering -----------------------------------------
+# analyze_failures: basic filtering
 
 
 def test_pass_results_are_skipped():
@@ -52,7 +52,7 @@ def test_fail_and_error_results_are_included():
     assert {f.test_id for f in findings} == {"T1", "T2"}
 
 
-# --- failure_type / likely_cause / recommendation classification --------------
+# failure_type / likely_cause / recommendation classification
 
 
 def test_generation_error_classified_distinctly():
@@ -109,7 +109,7 @@ def test_likely_cause_falls_back_to_generic_message_when_nothing_available():
     assert finding.likely_cause == "No explanation was provided by the evaluator."
 
 
-# --- impact (Stage 1 cross-reference) ------------------------------------------
+# impact (Stage 1 cross-reference)
 
 
 def test_impact_pulled_from_matching_strategy_entry():
@@ -149,7 +149,7 @@ def test_regression_status_new_when_baseline_passed():
     assert finding.regression_status == "NEW"
 
 
-# --- sorting ---------------------------------------------------------------------
+# sorting
 
 
 def test_findings_sorted_worst_severity_first():
@@ -162,7 +162,7 @@ def test_findings_sorted_worst_severity_first():
     assert [f.test_id for f in findings] == ["CRIT", "MED", "LOW"]
 
 
-# --- summarize_findings ----------------------------------------------------------
+# summarize_findings
 
 
 def test_summarize_findings_counts_by_severity_category_and_regression():

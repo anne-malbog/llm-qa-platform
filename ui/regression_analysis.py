@@ -1,5 +1,5 @@
 """
-Regression Analysis tab (project scope §26.6, §19) — QA methodology
+Regression Analysis tab (project scope §26.6, §19): QA methodology
 Stage 6.
 
 Select a baseline run and a comparison run (both saved JSON files from
@@ -25,12 +25,12 @@ def build_regression_analysis_tab(
     with gr.Tab("Regression Analysis") as tab:
         gr.Markdown(
             "## Regression Analysis\n"
-            "Compare a **baseline** run against a **new** run — a "
+            "Compare a **baseline** run against a **new** run - a "
             "different model, version, generation config, or system "
-            "prompt — and detect meaningful regressions per the "
+            "prompt - and detect meaningful regressions per the "
             "configured thresholds (`config/thresholds.yaml` "
             "regression_thresholds). Runs come from files saved by "
-            f"Automated QA / Production Readiness in `{results_dir}/` — "
+            f"Automated QA / Production Readiness in `{results_dir}/` - "
             "run and save at least two before comparing here."
         )
 
@@ -54,9 +54,9 @@ def build_regression_analysis_tab(
         )
         affected_markdown = gr.Markdown()
 
-        # ---------------------------------------------------------------
+    
         # Wiring
-        # ---------------------------------------------------------------
+    
 
         def _on_refresh():
             choices = _list_saved_runs(results_dir)
@@ -69,7 +69,7 @@ def build_regression_analysis_tab(
                 gr.Warning("Select both a baseline and a new run.")
                 return "", [], ""
             if baseline_file == new_file:
-                gr.Warning("Baseline and new run are the same file — comparing it to itself.")
+                gr.Warning("Baseline and new run are the same file - comparing it to itself.")
 
             try:
                 baseline_results = load_run_payload(results_dir, baseline_file).get("results", [])
@@ -90,7 +90,7 @@ def build_regression_analysis_tab(
                     round(d.baseline_value, 3),
                     round(d.new_value, 3),
                     f"{d.change:+.1%}" if d.is_relative else f"{d.change:+.3f}",
-                    d.severity.value if d.severity else "—",
+                    d.severity.value if d.severity else "-",
                 ]
                 for d in report.deltas
             ]

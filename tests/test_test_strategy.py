@@ -1,7 +1,6 @@
 """
 Tests for the Test Strategy & Risk Assessment loader (QA methodology
-Stage 1). validate_risk_assessment_entry() itself lives in
-src/utils/validators.py, alongside the other schema validators.
+Stage 1).
 """
 
 from pathlib import Path
@@ -43,7 +42,7 @@ def _entry(**overrides) -> RiskAssessmentEntry:
     return RiskAssessmentEntry(**base)
 
 
-# --- validate_risk_assessment_entry -----------------------------------------
+# validate_risk_assessment_entry
 
 
 def test_valid_entry_passes_schema_validation():
@@ -75,7 +74,7 @@ def test_related_test_suite_is_optional():
     assert validate_risk_assessment_entry(entry) == []
 
 
-# --- load_test_strategy -------------------------------------------------------
+# load_test_strategy
 
 
 def test_load_test_strategy_parses_valid_yaml(tmp_path):
@@ -112,7 +111,7 @@ def test_load_test_strategy_rejects_non_list_top_level(tmp_path):
         load_test_strategy(path)
 
 
-# --- check_test_strategy_coverage --------------------------------------------
+# check_test_strategy_coverage
 
 
 def test_check_test_strategy_coverage_flags_missing_entry():
@@ -139,13 +138,12 @@ def test_check_test_strategy_coverage_ignores_entries_without_a_suite():
     assert check_test_strategy_coverage(entries, []) == []
 
 
-# --- shipped config/test_strategy.yaml ---------------------------------------
+# shipped config/test_strategy.yaml
 
 
 def test_shipped_test_strategy_loads_and_covers_every_suite():
     """Sanity check that config/test_strategy.yaml matches the real
-    shipped test suites — the strategy shouldn't drift from what's
-    actually tested.
+    shipped test suites.
     """
     from src.qa.test_runner import list_test_suites, load_test_suite
 

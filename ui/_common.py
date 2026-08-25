@@ -26,7 +26,7 @@ def model_choices(model_client: LocalModelClient) -> list[str]:
 
 def list_saved_runs(results_dir: str) -> list[str]:
     """List saved run JSON filenames under results_dir (data/results/),
-    newest first — the files src/qa/test_runner.py save_run_results() and
+    newest first - the files src/qa/test_runner.py save_run_results() and
     src/qa/production_gate.py save_production_report() write.
     """
     directory = Path(results_dir)

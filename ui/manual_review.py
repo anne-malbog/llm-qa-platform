@@ -1,15 +1,15 @@
 """
-Manual Review tab (project scope §23, §26.4) — QA methodology Stage 7,
-plus an Automated vs. Human Agreement section — QA methodology Stage 8
+Manual Review tab (project scope §23, §26.4):QA methodology Stage 7,
+plus an Automated vs. Human Agreement section: QA methodology Stage 8
 (project scope §24).
 
 Human-in-the-loop review of individual test-case responses from a saved
 run: the reviewer sees the test's prompt/context/expected answer, the
 model's actual response, and the automated evaluation's verdict and
-explanation — then records their own 1-5 ratings, hallucination/
+explanation hen records their own 1-5 ratings, hallucination/
 critical-issue flags, a PASS/FAIL decision, and notes. Stored as one JSON
 file per review under data/manual_reviews/. The agreement section then
-compares those reviews back against their automated verdicts —
+compares those reviews back against their automated verdicts
 automated LLM-as-judge evaluation is not ground truth (§9); this is how
 it gets validated.
 """
@@ -72,7 +72,7 @@ def build_manual_review_tab(
     def _find_result(run_file: str, test_case_label: str):
         payload = load_run_payload(results_dir, run_file)
         results = payload.get("results", [])
-        test_id = test_case_label.split(" — ")[0]
+        test_id = test_case_label.split(" - ")[0]
         match = next((r for r in results if r["test_id"] == test_id), None)
         return payload, match
 
@@ -82,8 +82,7 @@ def build_manual_review_tab(
             "Human-in-the-loop QA (Stage 7): pick a saved run and a test "
             "case, compare the model's actual response against the "
             "automated verdict, and record your own judgment. Automated "
-            "evaluation is not ground truth — this is how it gets "
-            "checked (project scope §9, §23)."
+            "evaluation is not ground truth"
         )
 
         with gr.Row():
@@ -137,7 +136,7 @@ def build_manual_review_tab(
             "Compares every review above against its automated verdict for "
             "this run: pass/fail agreement, correlation between each 1-5 "
             "human rating and the automated score, and the two "
-            "disagreement directions — automated PASS + human FAIL is "
+            "disagreement directions = automated PASS + human FAIL is "
             "usually the more important one to investigate."
         )
         analyze_btn = gr.Button("🔍 Analyze agreement for this run")
@@ -173,7 +172,7 @@ def build_manual_review_tab(
                 gr.Warning(f"Could not load '{run_file}': {exc}")
                 return gr.update(choices=[], value=None), []
             results = payload.get("results", [])
-            choices = [f"{r['test_id']} — {r['category']} [{r['status']}]" for r in results]
+            choices = [f"{r['test_id']} - {r['category']} [{r['status']}]" for r in results]
             return gr.update(choices=choices, value=None), _reviews_table_rows(payload.get("run_id"))
 
         run_dropdown.change(
@@ -196,7 +195,7 @@ def build_manual_review_tab(
                 match.get("severity", ""),
                 match.get("prompt", ""),
                 match.get("context") or "",
-                match.get("expected_answer") or "(none — open-ended)",
+                match.get("expected_answer") or "(none - open-ended)",
                 match.get("model", ""),
                 match.get("response", ""),
                 match.get("status", ""),
@@ -311,13 +310,13 @@ def build_manual_review_tab(
             run_id = payload.get("run_id")
             reviews = load_reviews(manual_reviews_dir, evaluation_run_id=run_id)
             if not reviews:
-                gr.Warning("No manual reviews found for this run yet — submit at least one above.")
+                gr.Warning("No manual reviews found for this run yet submit at least one above.")
                 return "", [], []
 
             report = compare_automated_vs_human(payload.get("results", []), reviews)
 
             excluded_note = (
-                f" ({report.excluded_no_automated_verdict} review(s) excluded — "
+                f" ({report.excluded_no_automated_verdict} review(s) excluded: "
                 "no automated PASS/FAIL verdict to compare against)"
                 if report.excluded_no_automated_verdict
                 else ""

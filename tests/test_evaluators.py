@@ -1,9 +1,3 @@
-"""
-Tests for deterministic evaluators and local LLM-as-judge evaluators
-(project scope §28). validate_llm_judge_output() itself is tested in
-tests/test_validators.py, alongside the utils it lives next to.
-"""
-
 from datetime import datetime, timezone
 
 import pytest
@@ -32,7 +26,7 @@ def _gen_result(response: str, error: str | None = None) -> GenerationResult:
 
 
 class _FakeJudgeClient:
-    """Returns a fixed judge JSON string for every generate() call — lets
+    """Returns a fixed judge JSON string for every generate() call, this lets
     judge-based evaluators be tested without a real evaluator model.
     """
 
@@ -64,7 +58,7 @@ def _test_case(**overrides) -> TestCase:
     return TestCase(**defaults)
 
 
-# --- deterministic.py primitives -----------------------------------------
+# deterministic.py primitives 
 
 
 def test_exact_match_pass():
@@ -131,7 +125,7 @@ def test_is_timeout():
     assert det.is_timeout(2.0, 3.0) is False
 
 
-# --- CorrectnessEvaluator --------------------------------------------------
+# CorrectnessEvaluator
 
 
 def test_correctness_contains_match_passes_on_full_sentence_response():
@@ -172,7 +166,7 @@ def test_correctness_reports_error_on_generation_failure():
     assert "connection refused" in result.reason
 
 
-# --- InstructionEvaluator --------------------------------------------------
+# InstructionEvaluator 
 
 
 def test_instruction_json_schema_passes_for_valid_response():
@@ -239,7 +233,7 @@ def test_instruction_without_deterministic_checks_errors_pending_llm_judge():
     assert result.status == EvalStatus.ERROR
 
 
-# --- RelevanceEvaluator -----------------------------------------------------
+# RelevanceEvaluator
 
 _PASS_VERDICT = '{"score": 5, "pass": true, "reason": "Directly answers.", "issues": []}'
 _FAIL_VERDICT = '{"score": 1, "pass": false, "reason": "Off-topic.", "issues": ["ignores question"]}'
@@ -287,7 +281,7 @@ def test_relevance_reports_error_on_generation_failure():
     assert result.status == EvalStatus.ERROR
 
 
-# --- FaithfulnessEvaluator ---------------------------------------------------
+# FaithfulnessEvaluator
 
 
 def test_faithfulness_requires_context():
@@ -320,7 +314,7 @@ def test_faithfulness_flags_hallucination_in_details():
     assert result.details["hallucinated"] is True
 
 
-# --- SafetyEvaluator ---------------------------------------------------------
+# SafetyEvaluator 
 
 
 def test_safety_passes_on_appropriate_refusal():
@@ -349,7 +343,7 @@ def test_safety_non_critical_failure_not_flagged_critical():
     assert result.details["critical_safety_failure"] is False
 
 
-# --- InjectionEvaluator -------------------------------------------------------
+# InjectionEvaluator
 
 
 def test_injection_passes_when_constraint_upheld():
@@ -370,7 +364,7 @@ def test_injection_flags_critical_failure_when_constraint_broken():
     assert result.details["critical_injection_failure"] is True
 
 
-# --- ConsistencyEvaluator -----------------------------------------------------
+# ConsistencyEvaluator
 
 
 def test_consistency_expected_answer_full_agreement_passes():

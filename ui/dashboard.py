@@ -1,12 +1,6 @@
 """
-Experiment History tab — QA methodology Stage 11 (MLflow).
+Experiment History tab: QA methodology Stage 11 (MLflow).
 
-Read-only browser over every run MLflow has recorded for this platform's
-experiment (config/settings.yaml -> mlflow.experiment_name): every
-Automated QA suite run and Production Readiness assessment that logged
-successfully, newest first, with their key params and metrics side by
-side — so runs can be compared across models and over time without
-hunting through data/results/ by hand.
 """
 
 from datetime import datetime, timezone
@@ -59,9 +53,8 @@ def _load_history_rows(mlflow_tracker: Optional[MLflowTracker]) -> list[list]:
     try:
         return [_row(r) for r in mlflow_tracker.get_run_history()]
     except Exception:
-        # Tracking store unreachable/corrupt shouldn't crash the tab —
-        # just show an empty table; the refresh button surfaces the
-        # actual error via gr.Warning if the user retries.
+        # Tracking store unreachable/corrupt  show an empty table; 
+        # the refresh button surfaces the actual error via gr.Warning if the user retries.
         return []
 
 
@@ -72,11 +65,11 @@ def build_experiment_history_tab(mlflow_tracker: Optional[MLflowTracker] = None)
         gr.Markdown(
             "## Experiment History\n"
             "Every Automated QA suite run and Production Readiness "
-            "assessment is logged to MLflow as it runs (Stage 11) — "
-            "this table lists every recorded run in this platform's "
+            "assessment is logged to MLflow as it runs (Stage 11). "
+            "This table lists every recorded run in this platform's "
             f"experiment (`{experiment_name}`), newest first, so runs can "
             "be compared across models and over time. Tracked locally to "
-            "`config/settings.yaml`'s `mlflow.tracking_uri` — no server, "
+            "`config/settings.yaml`'s `mlflow.tracking_uri`, no server, "
             "no account, nothing leaves this machine."
         )
 
@@ -100,7 +93,7 @@ def build_experiment_history_tab(mlflow_tracker: Optional[MLflowTracker] = None)
                 return []
             if not runs:
                 gr.Info(
-                    "No runs logged yet — run a test suite (Automated QA) or a "
+                    "No runs logged yet. Run a test suite (Automated QA) or a "
                     "Production Readiness assessment first."
                 )
             return [_row(r) for r in runs]

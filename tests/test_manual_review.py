@@ -1,8 +1,6 @@
 """
-Tests for Manual QA (project scope §23, §28) — QA methodology Stage 7 —
-and Automated vs. Human QA (project scope §24) — QA methodology Stage 8.
-validate_manual_review_ratings() itself lives in src/utils/validators.py,
-alongside the other schema validators.
+Tests for Manual QA (project scope §23, §28)- QA methodology Stage 7 
+and Automated vs. Human QA (project scope §24)- QA methodology Stage 8.
 """
 
 from datetime import datetime, timezone
@@ -40,7 +38,7 @@ def _review(**overrides) -> ManualReview:
     return ManualReview(**base)
 
 
-# --- new_review_id ------------------------------------------------------------
+# new_review_id
 
 
 def test_new_review_id_is_unique_across_calls():
@@ -52,7 +50,7 @@ def test_new_review_id_has_expected_prefix():
     assert new_review_id().startswith("REVIEW-")
 
 
-# --- save_review / load_reviews ------------------------------------------------
+# save_review / load_reviews
 
 
 def test_save_and_load_review_round_trips(tmp_path):
@@ -102,7 +100,7 @@ def test_save_review_stores_hallucination_and_critical_issue_flags(tmp_path):
     assert loaded.decision == "FAIL"
 
 
-# --- validate_manual_review_ratings --------------------------------------------
+# validate_manual_review_ratings
 
 
 def test_valid_ratings_pass_validation():
@@ -120,7 +118,7 @@ def test_non_integer_rating_is_reported():
 
 
 def test_bool_rating_is_rejected():
-    """bool is a subclass of int in Python — must not silently pass as a rating."""
+    """bool is a subclass of int in Python, must not silently pass as a rating."""
     errors = validate_manual_review_ratings(True, 4, 3, 5, "PASS")
     assert any("correctness" in e for e in errors)
 
@@ -130,7 +128,7 @@ def test_invalid_decision_is_reported():
     assert any("decision" in e for e in errors)
 
 
-# --- compare_automated_vs_human -----------------------------------------------
+# compare_automated_vs_human
 
 
 def _automated(test_id, status, score):

@@ -4,7 +4,7 @@ Production Readiness tab (project scope §26.7, §20-§22).
 Runs every test suite in data/test_cases/ for a chosen candidate model,
 merges the results, computes the weighted production score and quality
 gates, applies the critical-failure override, and renders the final
-PASS / CONDITIONAL PASS / FAIL decision with a recommendation — this is
+PASS / CONDITIONAL PASS / FAIL decision with a recommendation: this is
 what answers "should this model be deployed under these requirements?"
 (§20).
 """
@@ -35,7 +35,7 @@ def _log_assessment_to_mlflow(
     saved_paths: list,
 ) -> None:
     """Best-effort MLflow logging for a Production Readiness assessment
-    (Stage 11). Never lets a tracking hiccup block the assessment itself —
+    (Stage 11). Never lets a tracking hiccup block the assessment itself.
     data/results/ is already the source of truth by the time this is called.
     """
     if mlflow_tracker is None:
@@ -182,7 +182,7 @@ def build_production_readiness_tab(
                 )
 
             if not all_results:
-                gr.Warning("No test cases were run — nothing to assess.")
+                gr.Warning("No test cases were run = nothing to assess.")
                 return "", [], [], {}
 
             metric_values = compute_metrics(all_results, thresholds_config)
@@ -214,9 +214,9 @@ def build_production_readiness_tab(
 
             emoji = _DECISION_EMOJI.get(report.decision.value, "")
             decision_text = (
-                f"# {emoji} {report.decision.value} — score {report.score:.1f}/100\n\n"
+                f"# {emoji} {report.decision.value} - score {report.score:.1f}/100\n\n"
                 f"**Candidate model:** {model}  \n"
-                f"**Evaluator model:** {evaluator_model or '(none configured — judge-based '
+                f"**Evaluator model:** {evaluator_model or '(none configured: judge-based '
                 'categories will show as ERROR)'}  \n"
                 f"**Critical failures:** {report.critical_failures}  \n\n"
                 f"**Recommendation:** {report.recommendation}"

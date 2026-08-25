@@ -185,7 +185,7 @@ def test_summarize_results_calculates_pass_rate_and_category_breakdown():
 
 def test_run_suite_runs_consistency_category_with_repeated_generations(tmp_path):
     """category == "consistency" should trigger N repeated generations and
-    evaluate_repeated(), not a single evaluate() call (project scope §16).
+    evaluate_repeated().
     """
     from src.evaluation.consistency import ConsistencyEvaluator
 
@@ -221,7 +221,7 @@ def test_run_suite_runs_consistency_category_with_repeated_generations(tmp_path)
     assert results[0]["details"]["repetitions_succeeded"] == 3
 
 
-# --- validate_llm_judge_output ----------------------------------------------
+# validate_llm_judge_output
 
 
 def test_validate_llm_judge_output_accepts_well_formed_json():
@@ -259,7 +259,7 @@ def test_validate_llm_judge_output_rejects_non_json():
     assert parsed == {}
 
 
-# --- compute_metrics ---------------------------------------------------------
+# compute_metrics
 
 
 def test_compute_metrics_maps_categories_to_metric_names():

@@ -1,9 +1,9 @@
 """
-Test Strategy & Risk Assessment tab — QA methodology Stage 1.
+Test Strategy & Risk Assessment tab - QA methodology Stage 1.
 
 Read-only view of config/test_strategy.yaml: for every capability under
 test, what can go wrong, how severe, what's the impact, and how it's
-evaluated — decided before any test suite runs, not derived after the
+evaluated - decided before any test suite runs, not derived after the
 fact. Also cross-checks the risk assessment against the actual shipped
 test suites so the two can't silently drift apart.
 """
@@ -26,7 +26,7 @@ def build_test_strategy_tab(
             "Before running anything: what capability is under test, what "
             "can go wrong, how severe that failure is, what the impact "
             f"would be, and how it's evaluated. Defined in "
-            f"`{test_strategy_path}` — edit that file to change this, no "
+            f"`{test_strategy_path}` - edit that file to change this, no "
             "code required."
         )
 

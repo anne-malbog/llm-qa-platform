@@ -97,7 +97,7 @@ You can either type your own prompt or select a test suite and test case to auto
 
 Click:
 
-**▶ Run**
+**Run**
 
 The result shows:
 
@@ -114,7 +114,7 @@ To evaluate multiple cases:
 
 1. Select a test suite.
 2. Set the maximum number of tests to run.
-3. Click **▶▶ Run Full Suite**.
+3. Click **Run Full Suite**.
 
 The app sends every selected test case to the candidate model.
 
@@ -148,7 +148,7 @@ Select:
 
 Then click:
 
-**▶ Compare Runs**
+**Compare Runs**
 
 The app compares the tracked metrics from both runs and shows:
 
@@ -279,7 +279,7 @@ There is also a **Max Tests per Category** option if you want to limit the runti
 
 Click:
 
-**▶▶▶ Run Production Readiness Assessment**
+**Run Production Readiness Assessment**
 
 The app returns:
 
