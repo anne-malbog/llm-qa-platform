@@ -31,7 +31,13 @@ No paid API keys are required.
 - Interactive Gradio interface
 - Automated tests for the QA platform
 
-
+![LLM QA Platform Screenshot](screenshots/gradio-image.png)
+![LLM QA Platform Screenshot](screenshots/gradio-image-1.png)
+![LLM QA Platform Screenshot](screenshots/gradio-image-2.png)
+![LLM QA Platform Screenshot](screenshots/gradio-image-3.png)
+![LLM QA Platform Screenshot](screenshots/gradio-image-4.png)
+![LLM QA Platform Screenshot](screenshots/gradio-image-5.png)
+![LLM QA Platform Screenshot](screenshots/gradio-image-6.png)
 
 ## Architecture
 
