@@ -10,7 +10,7 @@ evaluators (correctness, instruction).
 
 Phase 3 added: an evaluator-model selector for the local LLM-as-judge
 evaluators (relevance, faithfulness, safety, injection, consistency.
-project scope §9). Every test category now has a registered evaluator.
+project scope section 9). Every test category now has a registered evaluator.
 When the evaluator model matches the candidate model, the UI flags it
 explicitly, since the platform must not present that as an independent
 judgment  a good reason to also check automated verdicts against
@@ -103,7 +103,7 @@ def build_automated_qa_tab(
                 value=default_evaluator_model,
                 interactive=True,
             )
-            refresh_models_btn = gr.Button("🔄 Refresh models", scale=0)
+            refresh_models_btn = gr.Button("Refresh models", scale=0)
 
         same_model_notice = gr.Markdown(visible=False)
 

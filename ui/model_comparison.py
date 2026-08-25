@@ -1,5 +1,5 @@
 """
-Model Comparison tab (project scope §26.5, §18).
+Model Comparison tab (project scope section 26.5, section 18).
 
 Side-by-side comparison of local models: quality, safety, consistency,
 latency, production score, and a transparent recommendation of trade-offs.

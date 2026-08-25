@@ -1,5 +1,5 @@
 """
-Regression Analysis tab (project scope §26.6, §19): QA methodology
+Regression Analysis tab (project scope section 26.6, section 19): QA methodology
 Stage 6.
 
 Select a baseline run and a comparison run (both saved JSON files from
@@ -41,7 +41,7 @@ def build_regression_analysis_tab(
             new_run_dropdown = gr.Dropdown(
                 label="New run", choices=_list_saved_runs(results_dir), interactive=True
             )
-            refresh_btn = gr.Button("🔄 Refresh runs", scale=0)
+            refresh_btn = gr.Button("Refresh runs", scale=0)
 
         compare_btn = gr.Button("▶ Compare runs", variant="primary")
 
@@ -97,11 +97,11 @@ def build_regression_analysis_tab(
 
             if report.regressions:
                 affected = sorted({d.metric for d in report.regressions})
-                affected_text = "### ⚠️ Affected categories/metrics\n" + ", ".join(
+                affected_text = "### Affected categories/metrics\n" + ", ".join(
                     f"`{m}`" for m in affected
                 )
             else:
-                affected_text = "### ✅ No affected categories"
+                affected_text = "### No affected categories"
 
             return report.summary, rows, affected_text
 

@@ -33,7 +33,7 @@ def build_test_strategy_tab(
         try:
             entries = load_test_strategy(test_strategy_path)
         except (FileNotFoundError, ValueError) as exc:
-            gr.Markdown(f"⚠️ Could not load test strategy: {exc}")
+            gr.Markdown(f"Could not load test strategy: {exc}")
             return tab
 
         table_rows = [
@@ -70,14 +70,14 @@ def build_test_strategy_tab(
             coverage_error = str(exc)
 
         if coverage_error:
-            gr.Markdown(f"⚠️ Could not check test-suite coverage: {coverage_error}")
+            gr.Markdown(f"Could not check test-suite coverage: {coverage_error}")
         else:
             warnings = check_test_strategy_coverage(entries, sorted(suite_categories))
             if warnings:
-                gr.Markdown("### ⚠️ Coverage gaps\n" + "\n".join(f"- {w}" for w in warnings))
+                gr.Markdown("### Coverage gaps\n" + "\n".join(f"- {w}" for w in warnings))
             else:
                 gr.Markdown(
-                    f"✅ Every test suite category has a risk assessment entry, and vice versa "
+                    f"Every test suite category has a risk assessment entry, and vice versa "
                     f"({len(entries)} capabilities assessed, {len(suite_categories)} suite "
                     "categories covered)."
                 )

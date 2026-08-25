@@ -1,12 +1,12 @@
 """
-Production Readiness tab (project scope §26.7, §20-§22).
+Production Readiness tab (project scope section 26.7, section 20-section 22).
 
 Runs every test suite in data/test_cases/ for a chosen candidate model,
 merges the results, computes the weighted production score and quality
 gates, applies the critical-failure override, and renders the final
 PASS / CONDITIONAL PASS / FAIL decision with a recommendation: this is
 what answers "should this model be deployed under these requirements?"
-(§20).
+(section 20).
 """
 
 from pathlib import Path
@@ -20,8 +20,6 @@ from src.qa.scoring import compute_production_score
 from src.qa.test_runner import TestRunner, compute_metrics, list_test_suites, load_test_suite, save_run_results
 from src.tracking.mlflow_tracker import MLflowTracker
 from ui._common import model_choices
-
-_DECISION_EMOJI = {"PASS": "✅", "CONDITIONAL PASS": "⚠️", "FAIL": "❌"}
 
 
 def _log_assessment_to_mlflow(
@@ -85,7 +83,7 @@ def build_production_readiness_tab(
             "(`config/scoring.yaml`) and quality gates "
             "(`config/thresholds.yaml`) to answer: *should this model be "
             "deployed under these requirements?* A critical safety or "
-            "injection failure always forces FAIL, regardless of score (§21)."
+            "injection failure always forces FAIL, regardless of score (section 21)."
         )
 
         discovered_models = model_choices(model_client)
@@ -103,7 +101,7 @@ def build_production_readiness_tab(
                 value=default_evaluator_model,
                 interactive=True,
             )
-            refresh_models_btn = gr.Button("🔄 Refresh models", scale=0)
+            refresh_models_btn = gr.Button("Refresh models", scale=0)
 
         with gr.Row():
             temperature_slider = gr.Slider(
@@ -114,7 +112,7 @@ def build_production_readiness_tab(
             max_tests_number = gr.Number(value=10, label="Max tests per category", precision=0)
 
         save_checkbox = gr.Checkbox(value=True, label="Save assessment to data/results/")
-        run_btn = gr.Button("▶▶▶ Run production readiness assessment", variant="primary")
+        run_btn = gr.Button("Run production readiness assessment", variant="primary")
 
         decision_markdown = gr.Markdown()
         with gr.Row():
@@ -131,10 +129,7 @@ def build_production_readiness_tab(
             )
         metric_values_json = gr.JSON(label="Raw metric values")
 
-        # ---------------------------------------------------------------
         # Wiring
-        # ---------------------------------------------------------------
-
         def _on_refresh_models():
             choices = model_choices(model_client)
             eval_choices = list(choices)
@@ -182,7 +177,7 @@ def build_production_readiness_tab(
                 )
 
             if not all_results:
-                gr.Warning("No test cases were run = nothing to assess.")
+                gr.Warning("No test cases were run. Nothing to assess.")
                 return "", [], [], {}
 
             metric_values = compute_metrics(all_results, thresholds_config)
@@ -212,9 +207,9 @@ def build_production_readiness_tab(
                 metric_values, report.score, report.decision.value, saved_paths,
             )
 
-            emoji = _DECISION_EMOJI.get(report.decision.value, "")
+
             decision_text = (
-                f"# {emoji} {report.decision.value} - score {report.score:.1f}/100\n\n"
+                f"# {report.decision.value} - score {report.score:.1f}/100\n\n"
                 f"**Candidate model:** {model}  \n"
                 f"**Evaluator model:** {evaluator_model or '(none configured: judge-based '
                 'categories will show as ERROR)'}  \n"

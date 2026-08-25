@@ -1,7 +1,7 @@
 """
-Manual Review tab (project scope §23, §26.4):QA methodology Stage 7,
+Manual Review tab (project scope section 23, section 26.4):QA methodology Stage 7,
 plus an Automated vs. Human Agreement section: QA methodology Stage 8
-(project scope §24).
+(project scope section 24).
 
 Human-in-the-loop review of individual test-case responses from a saved
 run: the reviewer sees the test's prompt/context/expected answer, the
@@ -10,7 +10,7 @@ explanation hen records their own 1-5 ratings, hallucination/
 critical-issue flags, a PASS/FAIL decision, and notes. Stored as one JSON
 file per review under data/manual_reviews/. The agreement section then
 compares those reviews back against their automated verdicts
-automated LLM-as-judge evaluation is not ground truth (§9); this is how
+automated LLM-as-judge evaluation is not ground truth (section 9); this is how
 it gets validated.
 """
 
@@ -90,7 +90,7 @@ def build_manual_review_tab(
                 label="Saved run", choices=list_saved_runs(results_dir), interactive=True
             )
             test_case_dropdown = gr.Dropdown(label="Test case", choices=[], interactive=True)
-            refresh_btn = gr.Button("🔄 Refresh runs", scale=0)
+            refresh_btn = gr.Button("Refresh runs", scale=0)
 
         with gr.Row():
             with gr.Column():
@@ -123,7 +123,7 @@ def build_manual_review_tab(
             decision_radio = gr.Radio(["PASS", "FAIL"], value="PASS", label="Final decision")
         notes_box = gr.Textbox(label="Reviewer notes", lines=3)
 
-        submit_btn = gr.Button("✅ Submit review", variant="primary")
+        submit_btn = gr.Button("Submit review", variant="primary")
         submit_status_markdown = gr.Markdown()
 
         gr.Markdown("### Existing reviews for this run")
@@ -139,7 +139,7 @@ def build_manual_review_tab(
             "disagreement directions = automated PASS + human FAIL is "
             "usually the more important one to investigate."
         )
-        analyze_btn = gr.Button("🔍 Analyze agreement for this run")
+        analyze_btn = gr.Button("Analyze agreement for this run")
         agreement_summary_markdown = gr.Markdown()
         with gr.Row():
             correlation_table = gr.Dataframe(
@@ -154,9 +154,7 @@ def build_manual_review_tab(
                 wrap=True,
             )
 
-        # ---------------------------------------------------------------
         # Wiring
-        # ---------------------------------------------------------------
 
         def _on_refresh():
             return gr.update(choices=list_saved_runs(results_dir))
@@ -275,7 +273,7 @@ def build_manual_review_tab(
             gr.Info(f"Saved review {review.review_id} to {path}")
 
             return (
-                f"✅ Saved review `{review.review_id}` for `{review.test_id}`.",
+                f"Saved review `{review.review_id}` for `{review.test_id}`.",
                 _reviews_table_rows(payload.get("run_id")),
             )
 

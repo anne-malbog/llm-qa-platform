@@ -73,7 +73,7 @@ def build_experiment_history_tab(mlflow_tracker: Optional[MLflowTracker] = None)
             "no account, nothing leaves this machine."
         )
 
-        refresh_btn = gr.Button("🔄 Refresh history", variant="primary")
+        refresh_btn = gr.Button("Refresh history", variant="primary")
         history_table = gr.Dataframe(
             headers=_HISTORY_HEADERS,
             value=_load_history_rows(mlflow_tracker),
